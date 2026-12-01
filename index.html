@@ -70,6 +70,12 @@
 
   <noscript><div class="noscript">이 페이지를 보려면 JavaScript를 켜 주세요.</div></noscript>
 
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', function (e) {
+      window.__errors.push(String((e && e.message) || 'error') + ' @ ' + (e && e.filename) + ':' + (e && e.lineno));
+    });
+  </script>
   <script src="assets/lights.js"></script>
   <script src="app.js"></script>
 </body>
