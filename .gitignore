@@ -1,0 +1,9 @@
+# 제작용 원본/중간 파일 (배포에는 최종 jpg/webp만)
+assets/_*
+assets/raw-*
+assets/sp-*.png
+assets/bg-raw1.png
+assets/bg-portrait-raw.png
+assets/bg-*.png
+assets/lights-*.json
+__pycache__/
