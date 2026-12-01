@@ -41,6 +41,7 @@
   // ─────────────────────────────── canvas
   const canvas = document.getElementById('stage');
   const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  ctx.imageSmoothingQuality = 'high';
   let cw = 0, ch = 0, dpr = 1;
 
   const cam = { sc: 1, ox: 0, oy: 0, z: 1, dx: 0, dy: 0, cx: 0, cy: 0 };
@@ -199,10 +200,10 @@
         });
       }
     };
-    mk(Math.round(cw * ch / 15000), snow.far, { r: [0.5, 1.1], v: [10, 20], a: [0.22, 0.45] });
-    mk(Math.round(cw * ch / 24000), snow.mid, { r: [1.1, 2.1], v: [22, 38], a: [0.35, 0.7] });
-    mk(Math.round(cw * ch / 42000), snow.near, { r: [2.2, 3.8], v: [42, 68], a: [0.5, 0.9] });
-    mk(Math.round(cw * ch / 150000), snow.bokeh, { r: [5, 11], v: [18, 30], a: [0.10, 0.22] });
+    mk(Math.round(cw * ch / 22000), snow.far, { r: [0.5, 1.1], v: [10, 20], a: [0.22, 0.45] });
+    mk(Math.round(cw * ch / 34000), snow.mid, { r: [1.1, 2.1], v: [22, 38], a: [0.35, 0.7] });
+    mk(Math.round(cw * ch / 56000), snow.near, { r: [2.2, 3.8], v: [42, 68], a: [0.5, 0.9] });
+    mk(Math.round(cw * ch / 190000), snow.bokeh, { r: [5, 11], v: [18, 30], a: [0.10, 0.22] });
     snow.bokeh.forEach(f => f.sp *= 0.5);
   }
 
@@ -386,7 +387,7 @@
 
       ctx.save();
       ctx.translate(X, Y + w.bob);
-      ctx.rotate(w.sway * (w.dir > 0 ? 1 : -1));
+      ctx.rotate(w.sway);
       ctx.scale(w.dir, 1);
       ctx.drawImage(img, -wd / 2, -h, wd, h);
       ctx.restore();
@@ -769,7 +770,7 @@
       }
 
       // 컴핑
-      const compHit = (offs, vel, dur) => {
+      const compHit = (vel, dur) => {
         comp.forEach((m, i) => this.ep(t + i * 0.004, m, dur, vel * (i === 0 ? 1 : 0.85), (i - 1) * 0.12));
       };
       if (style === 'waltz') {
@@ -870,7 +871,7 @@
       this.melody = this.buildMelody(TRACKS[this.trackIdx]);
       this.master.gain.cancelScheduledValues(this.ctx.currentTime);
       this.master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-      this.master.gain.exponentialRampToValueAtTime(0.9, this.ctx.currentTime + 2.2);
+      this.master.gain.exponentialRampToValueAtTime(0.8, this.ctx.currentTime + 2.2);
       this.playing = true;
       this.startClock();
       if (this.fireOn) this.setFire(true);
@@ -882,7 +883,7 @@
       const now = this.ctx.currentTime;
       this.master.gain.cancelScheduledValues(now);
       this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
-      this.master.gain.exponentialRampToValueAtTime(0.9, now + 0.9);
+      this.master.gain.exponentialRampToValueAtTime(0.8, now + 0.9);
       this.startClock();
     },
     async off() {
@@ -910,7 +911,7 @@
         this.startAt = this.ctx.currentTime + 0.1;
         this.master.gain.cancelScheduledValues(this.ctx.currentTime);
         this.master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-        this.master.gain.exponentialRampToValueAtTime(0.9, this.ctx.currentTime + 1.1);
+        this.master.gain.exponentialRampToValueAtTime(0.8, this.ctx.currentTime + 1.1);
         this.tick();
       }, 300);
       return TRACKS[this.trackIdx];
