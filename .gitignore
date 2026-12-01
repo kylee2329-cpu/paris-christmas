@@ -7,3 +7,6 @@ assets/bg-portrait-raw.png
 assets/bg-*.png
 assets/lights-*.json
 __pycache__/
+
+# 미리보기 시뮬레이션(배포본 아님)
+preview-simulation-*.jpg
